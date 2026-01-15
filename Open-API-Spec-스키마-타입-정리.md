@@ -19,7 +19,8 @@ export declare namespace OpenAPI {
 이후 구조 탐색이 원활해짐
 
 ```ts
-// patchlogr-oas : src/utils/OASVersionUtils.ts
+// packages/patchlogr-oas/src/utils/oasVersionUtils.ts
+
 export function isOpenAPIV2(doc: OpenAPI.Document): doc is OpenAPIV2.Document {
     return "swagger" in doc && doc.swagger === "2.0";
 }
@@ -29,11 +30,38 @@ export function isOpenAPIV3(doc: OpenAPI.Document): doc is OpenAPIV3.Document {
 }
 ```
 
-## 1.1. OAS 3.0 (OpenAPIV3.Document) 예시
+## 1.1. OAS 3.0 (`OpenAPIV3.Document`), OAS 3.1 (`OpenAPIV3_1.Document`) 구조
+
+### A) `info` : 메타데이터
+
+```ts
+// 3.0
+interface InfoObject {
+    title: string;
+    description?: string;
+    termsOfService?: string;
+    contact?: ContactObject;
+    license?: LicenseObject;
+    version: string;
+}
+```
+
+```ts
+// 3.1
+interface InfoObject {
+    title: string;
+    description?: string;
+    termsOfService?: string;
+    contact?: ContactObject;
+    license?: LicenseObject;
+    version: string;
+    summary?: string;
+}
+```
 
 ```ts
 const docV3: OpenAPIV3.Document = {
-  openapi: "3.0.3",
+  openapi: "3.0.x",
   info: {
     title: "Pet API",
     version: "1.0.0",
