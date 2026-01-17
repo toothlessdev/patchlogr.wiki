@@ -1,0 +1,1 @@
+Content Addressable Store 기반 Partitioning 전략 도입
